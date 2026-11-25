@@ -12,7 +12,6 @@
     "name": "blackbox-exporter",
     "namespace": "monitoring",
     "annotations": {
-      "deployment.kubernetes.io/revision": "1",
       "kustomize.toolkit.fluxcd.io/prune": "disabled"
     }
   },
@@ -186,12 +185,11 @@
       "app.kubernetes.io/component": "controller",
       "app.kubernetes.io/name": "prometheus-operator",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "0.47.0"
+      "app.kubernetes.io/version": "0.95.2"
     },
     "name": "prometheus-operator",
     "namespace": "monitoring",
     "annotations": {
-      "deployment.kubernetes.io/revision": "1",
       "kustomize.toolkit.fluxcd.io/prune": "disabled"
     }
   },
@@ -219,7 +217,7 @@
           "app.kubernetes.io/component": "controller",
           "app.kubernetes.io/name": "prometheus-operator",
           "app.kubernetes.io/part-of": "kube-prometheus",
-          "app.kubernetes.io/version": "0.47.0"
+          "app.kubernetes.io/version": "0.95.2"
         }
       },
       "spec": {
@@ -227,9 +225,9 @@
           {
             "args": [
               "--kubelet-service=kube-system/kubelet",
-              "--prometheus-config-reloader=quay.io/prometheus-operator/prometheus-config-reloader:v0.47.0"
+              "--prometheus-config-reloader=quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2"
             ],
-            "image": "quay.io/prometheus-operator/prometheus-operator:v0.47.0",
+            "image": "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
             "imagePullPolicy": "IfNotPresent",
             "name": "prometheus-operator",
             "ports": [
@@ -727,7 +725,7 @@
       "app.kubernetes.io/component": "controller",
       "app.kubernetes.io/name": "prometheus-operator",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "0.47.0"
+      "app.kubernetes.io/version": "0.95.2"
     },
     "name": "prometheus-operator",
     "namespace": "monitoring",
