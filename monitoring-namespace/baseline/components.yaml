@@ -7,7 +7,7 @@
       "app.kubernetes.io/component": "exporter",
       "app.kubernetes.io/name": "blackbox-exporter",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "0.18.0"
+      "app.kubernetes.io/version": "0.29.1"
     },
     "name": "blackbox-exporter",
     "namespace": "monitoring",
@@ -43,7 +43,7 @@
           "app.kubernetes.io/component": "exporter",
           "app.kubernetes.io/name": "blackbox-exporter",
           "app.kubernetes.io/part-of": "kube-prometheus",
-          "app.kubernetes.io/version": "0.18.0"
+          "app.kubernetes.io/version": "0.29.1"
         }
       },
       "spec": {
@@ -53,7 +53,7 @@
               "--config.file=/etc/blackbox_exporter/config.yml",
               "--web.listen-address=:19115"
             ],
-            "image": "quay.io/prometheus/blackbox-exporter:v0.18.0",
+            "image": "quay.io/prometheus/blackbox-exporter:v0.29.1",
             "imagePullPolicy": "IfNotPresent",
             "name": "blackbox-exporter",
             "ports": [
@@ -92,7 +92,7 @@
               "--webhook-url=http://localhost:19115/-/reload",
               "--volume-dir=/etc/blackbox_exporter/"
             ],
-            "image": "jimmidyson/configmap-reload:v0.5.0",
+            "image": "jimmidyson/configmap-reload:v0.15.0",
             "imagePullPolicy": "IfNotPresent",
             "name": "module-configmap-reloader",
             "resources": {
@@ -121,12 +121,11 @@
           },
           {
             "args": [
-              "--logtostderr",
               "--secure-listen-address=:9115",
               "--tls-cipher-suites=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
               "--upstream=http://127.0.0.1:19115/"
             ],
-            "image": "quay.io/brancz/kube-rbac-proxy:v0.8.0",
+            "image": "quay.io/brancz/kube-rbac-proxy:v0.23.1",
             "imagePullPolicy": "IfNotPresent",
             "name": "kube-rbac-proxy",
             "ports": [
@@ -258,12 +257,11 @@
           },
           {
             "args": [
-              "--logtostderr",
               "--secure-listen-address=:8443",
               "--tls-cipher-suites=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
               "--upstream=http://127.0.0.1:8080/"
             ],
-            "image": "quay.io/brancz/kube-rbac-proxy:v0.8.0",
+            "image": "quay.io/brancz/kube-rbac-proxy:v0.23.1",
             "imagePullPolicy": "IfNotPresent",
             "name": "kube-rbac-proxy",
             "ports": [
@@ -318,7 +316,7 @@
       "app.kubernetes.io/component": "exporter",
       "app.kubernetes.io/name": "node-exporter",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "1.1.2"
+      "app.kubernetes.io/version": "1.13.1"
     },
     "name": "node-exporter",
     "namespace": "monitoring",
@@ -342,7 +340,7 @@
           "app.kubernetes.io/component": "exporter",
           "app.kubernetes.io/name": "node-exporter",
           "app.kubernetes.io/part-of": "kube-prometheus",
-          "app.kubernetes.io/version": "1.1.2"
+          "app.kubernetes.io/version": "1.13.1"
         }
       },
       "spec": {
@@ -358,7 +356,7 @@
               "--collector.netclass.ignored-devices=^(veth.*)$",
               "--collector.netdev.device-exclude=^(veth.*)$"
             ],
-            "image": "quay.io/prometheus/node-exporter:v1.1.2",
+            "image": "quay.io/prometheus/node-exporter:v1.13.1",
             "imagePullPolicy": "IfNotPresent",
             "name": "node-exporter",
             "resources": {
@@ -390,7 +388,6 @@
           },
           {
             "args": [
-              "--logtostderr",
               "--secure-listen-address=[$(IP)]:9100",
               "--tls-cipher-suites=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305",
               "--upstream=http://127.0.0.1:9100/"
@@ -406,7 +403,7 @@
                 }
               }
             ],
-            "image": "quay.io/brancz/kube-rbac-proxy:v0.8.0",
+            "image": "quay.io/brancz/kube-rbac-proxy:v0.23.1",
             "imagePullPolicy": "IfNotPresent",
             "name": "kube-rbac-proxy",
             "ports": [
@@ -493,7 +490,7 @@
       "app.kubernetes.io/component": "alert-router",
       "app.kubernetes.io/name": "alertmanager",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "0.21.0"
+      "app.kubernetes.io/version": "0.35.1"
     },
     "name": "alertmanager-main",
     "namespace": "monitoring",
@@ -535,7 +532,7 @@
       "app.kubernetes.io/component": "exporter",
       "app.kubernetes.io/name": "blackbox-exporter",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "0.18.0"
+      "app.kubernetes.io/version": "0.29.1"
     },
     "name": "blackbox-exporter",
     "namespace": "monitoring",
@@ -617,7 +614,7 @@
       "app.kubernetes.io/component": "exporter",
       "app.kubernetes.io/name": "node-exporter",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "1.1.2"
+      "app.kubernetes.io/version": "1.13.1"
     },
     "name": "node-exporter",
     "namespace": "monitoring",
@@ -652,7 +649,7 @@
       "app.kubernetes.io/component": "metrics-adapter",
       "app.kubernetes.io/name": "prometheus-adapter",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "0.8.4"
+      "app.kubernetes.io/version": "0.12.0"
     },
     "name": "prometheus-adapter",
     "namespace": "monitoring",
@@ -768,7 +765,7 @@
       "app.kubernetes.io/component": "metrics-adapter",
       "app.kubernetes.io/name": "prometheus-adapter",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "0.8.4"
+      "app.kubernetes.io/version": "0.12.0"
     },
     "name": "adapter-config",
     "namespace": "monitoring",
@@ -789,7 +786,7 @@
       "app.kubernetes.io/component": "exporter",
       "app.kubernetes.io/name": "blackbox-exporter",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "0.18.0"
+      "app.kubernetes.io/version": "0.29.1"
     },
     "name": "blackbox-exporter-configuration",
     "namespace": "monitoring",
@@ -811,7 +808,7 @@
       "app.kubernetes.io/component": "alert-router",
       "app.kubernetes.io/name": "alertmanager",
       "app.kubernetes.io/part-of": "kube-prometheus",
-      "app.kubernetes.io/version": "0.21.0"
+      "app.kubernetes.io/version": "0.35.1"
     },
     "name": "alertmanager-main",
     "namespace": "monitoring",
