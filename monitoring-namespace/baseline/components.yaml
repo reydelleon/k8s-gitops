@@ -91,7 +91,7 @@
               "--webhook-url=http://localhost:19115/-/reload",
               "--volume-dir=/etc/blackbox_exporter/"
             ],
-            "image": "jimmidyson/configmap-reload:v0.15.0",
+            "image": "ghcr.io/jimmidyson/configmap-reload:v0.15.0",
             "imagePullPolicy": "IfNotPresent",
             "name": "module-configmap-reloader",
             "resources": {
