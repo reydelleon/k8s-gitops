@@ -19,7 +19,7 @@ spec:
   values:
     image:
       repository: grafana/grafana
-      tag: "13.3.0"
+      tag: "13.3.2"
     deploymentStrategy:
       type: Recreate
     ingress:

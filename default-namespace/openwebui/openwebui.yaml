@@ -18,11 +18,11 @@ spec:
       interval: 5m0s
   values:
     image:
-      tag: v0.13.0
+      tag: v0.13.5
     ollama:
       enabled: true
       image:
-        tag: 0.40.15
+        tag: 0.40.18
       updateStrategy:
         type: Recreate
       persistentVolume:
