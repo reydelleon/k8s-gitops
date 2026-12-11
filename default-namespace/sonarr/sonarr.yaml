@@ -77,7 +77,7 @@ spec:
       timeZone: America/New_York
     image:
       repository: linuxserver/sonarr
-      tag: 4.0.20
+      tag: "4.0.20@sha256:8f4571cb63ab8f187723a0aa23c9346f5d12b85352e864267e1885ccbafca535"
 
     ingress:
       ingressClassName: traefik

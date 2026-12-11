@@ -78,7 +78,7 @@ spec:
           TZ: "America/New_York"
         image:
           repository: codercom/code-server
-          tag: 4.146.0
+          tag: 4.150.0
         workingDir: /config
         args:
           - --user-data-dir
