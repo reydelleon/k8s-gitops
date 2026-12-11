@@ -6,7 +6,7 @@ metadata:
   namespace: monitoring
 spec:
   image:
-    tag: v1.157.0
+    tag: v1.158.0
   retentionPeriod: 7d
   storage:
     storageClassName: longhorn
@@ -25,7 +25,7 @@ metadata:
   namespace: monitoring
 spec:
   image:
-    tag: v1.157.0
+    tag: v1.158.0
   selectAllByDefault: true
   scrapeInterval: 30s
   remoteWrite:
@@ -38,7 +38,7 @@ metadata:
   namespace: monitoring
 spec:
   image:
-    tag: v1.157.0
+    tag: v1.158.0
   evaluationInterval: 30s
   ruleSelector:
     matchLabels:

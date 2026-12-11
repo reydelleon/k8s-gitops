@@ -10,7 +10,7 @@ spec:
     spec:
       # renovate: registryUrl=https://open-telemetry.github.io/opentelemetry-helm-charts
       chart: opentelemetry-collector
-      version: '0.178.3'
+      version: '0.184.3'
       sourceRef:
         kind: HelmRepository
         name: opentelemetry-charts
@@ -21,7 +21,7 @@ spec:
     replicaCount: 1
     image:
       repository: otel/opentelemetry-collector-contrib
-      tag: '0.166.0'
+      tag: '0.167.0'
     command:
       name: otelcol-contrib
     service:
